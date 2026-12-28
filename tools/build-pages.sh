@@ -47,6 +47,10 @@ if grep -E "^(ERROR|SCRIPT ERROR)" "$log" >/dev/null; then
 fi
 [ -f "$OUT/index.html" ] && [ -f "$OUT/index.wasm" ] && [ -f "$OUT/index.pck" ] || { echo "build-pages: export incomplete" >&2; exit 1; }
 
+# The web app manifest and its icons, which the page (tools/web/shell.html) links.
+# Godot would import the PNGs as game assets, so the folder has a .gdignore.
+cp "$ROOT"/tools/web/pwa/* "$OUT/"
+
 touch "$OUT/.nojekyll"   # serve files as they are, no Jekyll pass
 
 # GitHub refuses files over 100 MB; keep well under it.
